@@ -1,0 +1,73 @@
+{
+  "name": "volta",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@maplibre/maplibre-react-native": "^11.5.1",
+    "@react-native-community/datetimepicker": "9.2.1",
+    "@react-native-vector-icons/material-design-icons": "^14.0.2",
+    "expo": "~58.1.5",
+    "expo-build-properties": "~58.0.12",
+    "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.23",
+    "expo-document-picker": "~58.0.5",
+    "expo-file-system": "~58.0.18",
+    "expo-font": "~58.0.12",
+    "expo-intent-launcher": "~58.0.3",
+    "expo-linking": "~58.0.18",
+    "expo-router": "~58.1.2",
+    "expo-secure-store": "~58.0.4",
+    "expo-sharing": "~58.0.25",
+    "expo-splash-screen": "~58.0.16",
+    "expo-sqlite": "~58.0.20",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-dom": "^19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-view-shot": "6.1.1"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.5",
+    "@types/react": "~19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.14.0",
+    "jest": "^30.5.2",
+    "jest-expo": "~58.0.18",
+    "mapshaper": "^0.8.7",
+    "prettier": "^3.10.1",
+    "react-test-renderer": "^19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start --dev-client",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "data:build": "node scripts/data/build-geodata.mjs && node scripts/data/build-cities.mjs",
+    "data:check": "jest src/data",
+    "glyphs:build": "node scripts/data/build-glyphs.mjs",
+    "cities:build": "node scripts/data/build-cities.mjs"
+  },
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "jest": {
+    "preset": "jest-expo",
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/android/",
+      "/ios/",
+      "/server/"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+services:
+  volta:
+    build: .
+    image: volta-server
+    container_name: volta
+    restart: unless-stopped
+    # Dueño de la carpeta ./data
+    user: '1000:1000'
+    # Para usar otros puertos no hace falta cambiar este archivo (ver README)
+    ports:
+      # API: lo único que hay que publicar en internet, siempre con HTTPS. Solo se abre en el propio
+      # servidor, para que no se pueda llegar sin pasar por el túnel
+      - '127.0.0.1:${VOLTA_PORT:-8080}:8080'
+      # Administración: no va cifrada, así que solo se abre en el propio servidor. Se entra por SSH
+      # (ver README)
+      - '127.0.0.1:${VOLTA_ADMIN_PORT:-8081}:8081'
+    volumes:
+      - ./data:/data
+    environment:
+      # Para que el límite de intentos distinga a cada persona. Déjalo en '' si no usas Cloudflare o si
+      # se puede llegar al puerto 8080 por otro camino: cualquiera podría falsear la cabecera.
+      CLIENT_IP_HEADER: 'CF-Connecting-IP'
+    # De sobra para uso normal. Si se pasa, Docker reinicia el servidor sin afectar al resto del equipo
+    mem_limit: 512m
+    pids_limit: 100
+    read_only: true
+    tmpfs: /tmp
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']

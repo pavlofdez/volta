@@ -1,0 +1,4 @@
+assets/geo/
+src/data/generated/
+scripts/data/.cache/
+package-lock.json
